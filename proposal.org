@@ -1,0 +1,107 @@
+#+title: Monolith Simplicity, Microservice Resilience: Lessons from Erlang
+#+author: Benjamin Philip
+* Description
+Erlang has long powered highly available, non-stop systems such as telecom,
+routing, and payment infrastructure. Its reliability comes from a small set of
+principles: everything is a process; processes are isolated and share no state;
+communication happens through message passing; failures are expected; error
+handling is non-local; and distribution is built in.
+
+These ideas resemble principles behind modern microservices:
+single-responsibility services, bounded contexts, API-based communication, and
+independently recoverable components. Erlang effectively brings
+microservice-like isolation and fault tolerance directly into the language
+runtime.
+
+Rather than relying on infrastructure layers for resilience, the BEAM runtime
+provides supervision, isolation, and fault recovery. Distributed-systems
+concerns are handled at the language level instead of delegated to platforms
+like Kubernetes.
+
+This approach allows highly scalable systems to run within a single runtime
+while retaining much of the simplicity of monolithic deployments. In this talk
+we explore Erlang’s actor model, the “Let it crash” philosophy, and what
+cloud-native architectures can learn from Erlang’s reliability model.
+* What track are you submitting for?
+Cloud and Orchestration
+* Topic
+Cloud Native Application Development and Operations
+* Session Format
+Session Presentation (30-40 minutes in length)
+* Audience Level
+Intermediate
+* Benefits to the Ecosystem
+This talk connects Erlang’s reliability model with modern distributed system
+design. By exploring principles such as process isolation, supervision, and the
+“Let it crash” philosophy, it highlights patterns that remain highly relevant to
+today’s cloud-native architectures. The session introduces the BEAM ecosystem to
+a wider audience while demonstrating how Erlang’s approach to fault tolerance
+and distribution can influence the design of resilient systems across many
+technology stacks.
+* Presented this talk before?
+No
+* Interested in Speaker Office Hours
+Maybe
+* What topics would you be available to discuss
+During office hours, I’m happy to discuss how Erlang’s actor model and
+fault-tolerance philosophy can be applied to modern distributed systems,
+including outside the Erlang ecosystem. We can explore architectural patterns
+such as supervision, process isolation, and message-driven design, and compare
+Erlang’s runtime-level reliability with infrastructure-based approaches like
+Kubernetes. I’m also glad to answer questions about the BEAM ecosystem and
+practical ways to get started building resilient systems with Erlang or related
+technologies.
+* Are you both the submitter and the speaker
+Yes
+
+-----
+
+* Initial Outline (not submitted)
+- Erlang has long been used to write highly available, non-stop applications
+  that are distributed, fault-tolerant and hot swappable, like telecom networks,
+  routing infrastructure and real-time payment systems
+- Digging deeper, we find that Erlang achieved such capabilities with these
+  principles:
+  - Everything is a process
+  - Processes are isolated and share no resources
+  - Message passing is the only way for processes to interact
+  - Processes do what they are expected to or fail ("Let it crash")
+  - Error-handling is non-local
+  - Distributed by design
+
+- These principles are very similar to those underlying microservices:
+  - Single Responsibility (SRP)
+  - Bounded Context
+  - Independent Deployability
+  - API-based communication
+- Erlang, in many ways, brings microservice-like isolation and fault tolerance
+  into the language runtime itself.
+- The runtime performs many reliability roles that modern infrastructure often
+  delegates to systems like Kubernetes: process supervision, isolation and fault
+  recovery
+  
+- Fundamentally, Erlang solves distributed-systems problems at the language/runtime
+  level instead of the infrastructure level
+  
+- This approach enables large, highly scalable systems that remain
+  fault-tolerant and resilient while running within a single runtime.
+- Since everything runs on a single runtime, development, testing and deployment
+  processes become significantly simpler
+- Erlang systems can retain much of the simplicity of monolithic deployments
+  while providing many of the scalability and fault-tolerance properties
+  typically associated with microservices.
+
+- In this talk we will:
+  - examine Erlang's approach to Distribution and Fault-Tolerance
+  - explore the "Let it Crash" Philosophy in practice
+  - investigate the core Erlang constructs behind production systems through
+    practical examples of processes, supervisors, and message passing
+  - analyse what cloud-native architectures can learn from Erlang
+  - show how Erlang developers build resilient systems using these principles,
+    and the wider BEAM Ecosystem
+
+- Attendees will learn how Erlang’s actor model and fault-tolerance philosophy
+  can influence the design of resilient distributed systems today — even outside the Erlang ecosystem.
+- This talk is aimed at engineers and architects building distributed systems
+  who want to understand how Erlang’s reliability model can simplify the design
+  of fault-tolerant
